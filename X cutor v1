@@ -1,0 +1,107 @@
+--// Load Infinite Yield
+loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))()
+
+--// GUI
+local player = game.Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui", game.CoreGui)
+gui.Name = "XXcutHub"
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 400, 0, 300)
+frame.Position = UDim2.new(0.3, 0, 0.3, 0)
+frame.BackgroundColor3 = Color3.fromRGB(40, 0, 60)
+frame.Active = true
+frame.Draggable = true
+
+-- Title
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Text = "XXcut Hub (IY Powered)"
+title.BackgroundColor3 = Color3.fromRGB(80, 0, 120)
+title.TextColor3 = Color3.new(1,1,1)
+
+-- Command Box (IY commands)
+local cmdBox = Instance.new("TextBox", frame)
+cmdBox.Size = UDim2.new(1, -20, 0, 40)
+cmdBox.Position = UDim2.new(0, 10, 0, 40)
+cmdBox.PlaceholderText = "Enter IY command (fly, noclip, speed 100...)"
+cmdBox.Text = ""
+cmdBox.BackgroundColor3 = Color3.fromRGB(30, 0, 50)
+cmdBox.TextColor3 = Color3.new(1,1,1)
+
+-- Execute Command
+local execCmd = Instance.new("TextButton", frame)
+execCmd.Size = UDim2.new(1, -20, 0, 30)
+execCmd.Position = UDim2.new(0, 10, 0, 90)
+execCmd.Text = "Execute Command"
+execCmd.BackgroundColor3 = Color3.fromRGB(120, 0, 180)
+execCmd.TextColor3 = Color3.new(1,1,1)
+
+execCmd.MouseButton1Click:Connect(function()
+    game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(";"..cmdBox.Text, "All")
+end)
+
+-- Script Box
+local scriptBox = Instance.new("TextBox", frame)
+scriptBox.Size = UDim2.new(1, -20, 0, 80)
+scriptBox.Position = UDim2.new(0, 10, 0, 130)
+scriptBox.PlaceholderText = "Paste loadstring/script here..."
+scriptBox.MultiLine = true
+scriptBox.BackgroundColor3 = Color3.fromRGB(30, 0, 50)
+scriptBox.TextColor3 = Color3.new(1,1,1)
+
+-- Execute Script
+local execScript = Instance.new("TextButton", frame)
+execScript.Size = UDim2.new(0.45, 0, 0, 30)
+execScript.Position = UDim2.new(0.05, 0, 0, 220)
+execScript.Text = "Execute Script"
+execScript.BackgroundColor3 = Color3.fromRGB(120, 0, 180)
+
+execScript.MouseButton1Click:Connect(function()
+    pcall(function()
+        loadstring(scriptBox.Text)()
+    end)
+end)
+
+-- Clear
+local clear = Instance.new("TextButton", frame)
+clear.Size = UDim2.new(0.45, 0, 0, 30)
+clear.Position = UDim2.new(0.5, 0, 0, 220)
+clear.Text = "Clear"
+clear.BackgroundColor3 = Color3.fromRGB(120, 0, 180)
+
+clear.MouseButton1Click:Connect(function()
+    scriptBox.Text = ""
+end)
+
+-- Quick IY Buttons
+local flyBtn = Instance.new("TextButton", frame)
+flyBtn.Size = UDim2.new(0.3, 0, 0, 25)
+flyBtn.Position = UDim2.new(0.05, 0, 0, 260)
+flyBtn.Text = "Fly"
+flyBtn.BackgroundColor3 = Color3.fromRGB(90, 0, 140)
+
+flyBtn.MouseButton1Click:Connect(function()
+    game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(";fly", "All")
+end)
+
+local noclipBtn = Instance.new("TextButton", frame)
+noclipBtn.Size = UDim2.new(0.3, 0, 0, 25)
+noclipBtn.Position = UDim2.new(0.35, 0, 0, 260)
+noclipBtn.Text = "Noclip"
+noclipBtn.BackgroundColor3 = Color3.fromRGB(90, 0, 140)
+
+noclipBtn.MouseButton1Click:Connect(function()
+    game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(";noclip", "All")
+end)
+
+local speedBtn = Instance.new("TextButton", frame)
+speedBtn.Size = UDim2.new(0.3, 0, 0, 25)
+speedBtn.Position = UDim2.new(0.65, 0, 0, 260)
+speedBtn.Text = "Speed 100"
+speedBtn.BackgroundColor3 = Color3.fromRGB(90, 0, 140)
+
+speedBtn.MouseButton1Click:Connect(function()
+    game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(";speed 100", "All")
+end)
